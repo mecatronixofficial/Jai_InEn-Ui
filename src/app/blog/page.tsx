@@ -15,7 +15,7 @@ export default async function BlogPage() {
 
   return (
     <div className="lux-page">
-      <PremiumPageBanner eyebrow="The Journal" title={<>Stories woven with <span>experience.</span></>} description="Textile insights, fabric care, craftsmanship, and stories from inside our facility." current="Journal" bgImage="https://images.unsplash.com/photo-1620713043691-2a6c2c5dd47f?w=1920&auto=format&fit=crop&q=80" />
+      <PremiumPageBanner eyebrow="The Journal" title={<>Stories woven with <span>experience.</span></>} description="Textile insights, fabric care, craftsmanship, and stories from inside our facility." current="Journal" bgImage="/images/banners/journal.jpg" />
 
       <section id="page-content" className="lux-section">
         <div className="lux-container">

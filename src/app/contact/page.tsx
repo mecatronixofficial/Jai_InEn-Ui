@@ -34,6 +34,7 @@ export default function ContactPage() {
         title={<>Let&apos;s talk <span>textile.</span></>}
         description="Wholesale orders, custom enquiries, or a question—we're easy to reach."
         current="Contact"
+        bgImage="/images/banners/contact.jpg"
         actions={<>
           <a href={siteConfig.socials.whatsapp} target="_blank" rel="noreferrer" className="lux-btn"><FaWhatsapp aria-hidden /> WhatsApp us</a>
           <a href={phoneHref} className="lux-btn lux-btn--light"><FaPhoneAlt aria-hidden /> {siteConfig.phone}</a>

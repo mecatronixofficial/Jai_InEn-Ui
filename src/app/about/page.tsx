@@ -104,7 +104,7 @@ export default function AboutPage() {
         title={<>A textile house woven into the fabric of <span>{siteConfig.address.city}.</span></>}
         description={<>Manufacturing cotton, handloom and finished textiles from one of Tamil Nadu&apos;s oldest textile towns—since {siteConfig.established}.</>}
         current="About"
-        bgImage="https://images.unsplash.com/photo-1738520420640-5818ce094b4e?auto=format&fit=crop&w=1920&q=85"
+        bgImage="/images/banners/about.jpg"
         actions={<>
           <Link href="/products" className="lux-btn">Explore products <FaArrowRight aria-hidden /></Link>
           <Link href="/contact" className="lux-btn lux-btn--light">Contact us</Link>

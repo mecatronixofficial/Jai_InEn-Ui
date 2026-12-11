@@ -31,7 +31,7 @@ const emptyForm: FormState = {
 
 const defaultHeroImage = "/images/contact/contact-textile-banner-v3.png";
 const defaultHeroTitle = "Beautiful textiles for modern living.";
-const defaultHeroDescription = "Thoughtfully crafted home textile collections, made with care in Karur for homes and partners worldwide.";
+const defaultHeroDescription = "Thoughtfully crafted home textile collections, made with care.";
 
 export default function AdminBannersPage() {
   const [list, setList] = useState<BannerApi[]>([]);

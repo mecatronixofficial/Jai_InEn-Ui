@@ -45,10 +45,10 @@ function BrandMark() {
       </span>
 
       <span className="min-w-0">
-        <span className="display block truncate text-[1.05rem] font-bold leading-none tracking-[-0.035em] text-[#374151] sm:text-xl">
+        <span className="display block truncate text-[1.05rem] font-bold leading-none tracking-[-0.035em] text-[#FBAA00] sm:text-xl">
           Jai Export
         </span>
-        <span className="mt-1.5 block truncate text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#FFB900] sm:text-[9px]">
+        <span className="mt-1.5 block truncate text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#579515] sm:text-[9px]">
           Enterprises
         </span>
       </span>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { api, type BannerApi } from "@/lib/api";
 import styles from "@/app/home.module.css";
@@ -18,9 +18,12 @@ const fallback = {
   description: "Premium home textiles manufactured in India, designed for global markets.",
   ctaLabel: "Explore Collections",
   ctaHref: "/products",
-  secondaryLabel: "Request a Quote",
-  secondaryHref: "/contact#enquiry",
 };
+
+// Banners saved with the old admin default description still carry this location
+// tail; drop it so they read "...made with care."
+const LEGACY_DESCRIPTION_TAIL = /\s+in Karur for homes and partners worldwide(?=\.?\s*$)/i;
+const cleanDescription = (text: string) => text.replace(LEGACY_DESCRIPTION_TAIL, "");
 
 // Short, export-focused supporting copy. CMS banner fields (title, highlight,
 // eyebrow, description) always take priority over these defaults.
@@ -62,6 +65,25 @@ const heroStories = [
     description: "Mindful production for home textiles designed to last.",
   },
 ] as const;
+
+// Colours key phrases in a hero title to match the brand wordmark:
+// "Jai Export" yellow, "Enterprises" green, "Our Manufacturing" (with any leading dash) green.
+const TITLE_ACCENTS = /(jai export\s+enterprises|(?:[—–-]\s*)?our manufacturing)/i;
+function renderTitle(title: string) {
+  return title.split(TITLE_ACCENTS).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const brand = part.match(/^(jai export)(\s+)(enterprises)$/i);
+    if (brand) {
+      return (
+        <Fragment key={index}>
+          <span className={styles.heroYellow}>{brand[1]}</span>{brand[2]}
+          <span className={styles.heroGreen}>{brand[3]}</span>
+        </Fragment>
+      );
+    }
+    return <span key={index} className={styles.heroGreen}>{part}</span>;
+  });
+}
 
 type HeroProduct = {
   id: string;
@@ -105,8 +127,6 @@ export default function HeroSlider({ products }: { products: HeroProduct[] }) {
               description: banner.description || story.description,
               ctaLabel: fallback.ctaLabel,
               ctaHref: fallback.ctaHref,
-              secondaryLabel: fallback.secondaryLabel,
-              secondaryHref: fallback.secondaryHref,
             },
           };
         })
@@ -123,8 +143,6 @@ export default function HeroSlider({ products }: { products: HeroProduct[] }) {
                 title: product.name,
                 ctaLabel: "View Product",
                 ctaHref: `/products/${product.slug}`,
-                secondaryLabel: fallback.secondaryLabel,
-                secondaryHref: fallback.secondaryHref,
               },
             };
           })
@@ -174,11 +192,10 @@ export default function HeroSlider({ products }: { products: HeroProduct[] }) {
       <div key={bannerSlides[activeSlide]?.id || "hero"} className={`${styles.container} ${styles.heroContent}`}>
         <div className={styles.heroCopy}>
           <p className={styles.label}>{slide.eyebrow || fallback.eyebrow}</p>
-          <h1>{slide.title || fallback.title}{slide.highlight && <span>{slide.highlight}</span>}</h1>
-          <p className={styles.heroDescription}>{slide.description || fallback.description}</p>
+          <h1>{renderTitle(slide.title || fallback.title)}{slide.highlight && <span>{slide.highlight}</span>}</h1>
+          <p className={styles.heroDescription}>{cleanDescription(slide.description || fallback.description)}</p>
           <div className={styles.heroActions}>
             <Link href={slide.ctaHref || fallback.ctaHref} className={styles.primary}>{slide.ctaLabel || fallback.ctaLabel} <FaArrowRight aria-hidden /></Link>
-            {slide.secondaryHref && <Link href={slide.secondaryHref} className={styles.secondary}>{slide.secondaryLabel || "Learn more"}<FaArrowRight aria-hidden /></Link>}
           </div>
         </div>
       </div>

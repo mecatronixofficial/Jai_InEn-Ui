@@ -103,7 +103,7 @@ const circularSteps = [
 export default function SustainabilityPage() {
   return (
     <div className={`lux-page ${styles.sustainability}`}>
-      <PremiumPageBanner pageKey="sustainability" eyebrow="Responsibility in every thread" title={<>Textiles made with <span>tomorrow in mind.</span></>} description="From solar-powered operations and water recovery to responsible materials and ethical labour, we are working towards a lighter footprint." current="Sustainability" bgImage="/images/sustainability/solar.jpeg" />
+      <PremiumPageBanner pageKey="sustainability" eyebrow="Responsibility in every thread" title={<>Textiles made with <span>tomorrow in mind.</span></>} description="From solar-powered operations and water recovery to responsible materials and ethical labour, we are working towards a lighter footprint." current="Sustainability" bgImage="/images/banners/sustainability.jpg" />
 
       {/* Impact dashboard */}
       <section id="page-content" className="lux-section">
