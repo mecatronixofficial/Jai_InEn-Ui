@@ -311,18 +311,20 @@
   background: #15130f; color: #fff;
   font-family: var(--lux-text);
 }
-.lux-banner-image { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; animation: luxZoom 16s var(--lux-ease) both; }
+/* Slight desaturation keeps warm/yellow photos from tinting the whole banner. */
+.lux-banner-image { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(0.85) contrast(1.04); animation: luxZoom 16s var(--lux-ease) both; }
+/* Cool deep green-charcoal shade (was warm brown-black), matching the home hero. */
 .lux-banner-shade {
   position: absolute; inset: 0; z-index: -2;
   background:
-    linear-gradient(90deg, rgba(16, 13, 8, 0.86) 0%, rgba(16, 13, 8, 0.6) 45%, rgba(16, 13, 8, 0.15) 100%),
-    linear-gradient(0deg, rgba(16, 13, 8, 0.6) 0%, transparent 40%);
+    linear-gradient(90deg, rgba(8, 22, 16, 0.86) 0%, rgba(8, 22, 16, 0.6) 45%, rgba(8, 22, 16, 0.15) 100%),
+    linear-gradient(0deg, rgba(8, 22, 16, 0.6) 0%, transparent 40%);
 }
 .lux-banner--title-only { align-items: flex-end; }
 .lux-banner--title-only .lux-banner-shade {
   background:
-    linear-gradient(0deg, rgba(16, 13, 8, 0.72) 0%, rgba(16, 13, 8, 0.12) 52%, rgba(16, 13, 8, 0.04) 100%),
-    linear-gradient(90deg, rgba(16, 13, 8, 0.24), transparent 55%);
+    linear-gradient(0deg, rgba(8, 22, 16, 0.72) 0%, rgba(8, 22, 16, 0.12) 52%, rgba(8, 22, 16, 0.04) 100%),
+    linear-gradient(90deg, rgba(8, 22, 16, 0.24), transparent 55%);
 }
 .lux-banner--title-only .lux-banner-content { padding-block: 80px 50px; }
 .lux-banner--title-only .lux-banner-copy { max-width: 900px; }

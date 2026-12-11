@@ -44,7 +44,7 @@ const trustStats = [
 export default function CertificationsPage() {
   return (
     <div className={`lux-page ${styles.certifications}`}>
-      <PremiumPageBanner eyebrow="Proof behind the product" title={<>Standards you can verify. <span>Quality you can feel.</span></>} description="Clear registrations, documented checks and transparent buyer support—because trust should come with evidence." current="Certifications" />
+      <PremiumPageBanner eyebrow="Proof behind the product" title={<>Standards you can verify. <span>Quality you can feel.</span></>} description="Clear registrations, documented checks and transparent buyer support—because trust should come with evidence." current="Certifications" bgImage="/images/banners/certifications.jpg" />
 
       <section id="page-content" className="lux-section">
         <div className="lux-container grid items-center gap-4 md:gap-6 lg:grid-cols-12 lg:gap-8">

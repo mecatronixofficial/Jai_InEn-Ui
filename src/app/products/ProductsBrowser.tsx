@@ -48,7 +48,7 @@ export default function ProductsBrowser() {
 
   return (
     <div className="lux-page">
-      <PremiumPageBanner eyebrow="Our Collections" title={<>Textiles for every part of <span>the home.</span></>} description="Explore our product catalogue and select any product to see its complete details and image collection." current="Products" bgImage="https://res.cloudinary.com/dtbjt4hvf/image/upload/v1787767823/Thangavel-Textile/tcs5vcfnsvzidtpvgcux.webp" />
+      <PremiumPageBanner eyebrow="Our Collections" title={<>Textiles for every part of <span>the home.</span></>} description="Explore our product catalogue and select any product to see its complete details and image collection." current="Products" bgImage="/images/banners/products.jpg" />
 
       <section id="page-content" className="relative overflow-hidden bg-gradient-to-br from-white via-[#FFFDF8] to-[#FFF6E2] py-12 md:py-16">
         <div aria-hidden className="pointer-events-none absolute right-8 top-10 hidden grid-cols-7 gap-2.5 opacity-60 lg:grid">
