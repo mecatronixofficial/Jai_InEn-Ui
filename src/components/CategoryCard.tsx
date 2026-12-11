@@ -86,7 +86,7 @@ export default function CategoryCard({
           />
 
           <div
-            className={`absolute inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/90 font-bold uppercase tracking-widest-x text-[#2B2B2B] shadow-sm backdrop-blur-sm ${
+            className={`absolute inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/90 font-bold uppercase tracking-widest-x text-[#374151] shadow-sm backdrop-blur-sm ${
               compact
                 ? "left-3 top-3 px-2.5 py-1 text-[7px]"
                 : "left-5 top-5 px-3 py-1.5 text-[10px]"

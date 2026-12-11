@@ -31,7 +31,7 @@ export default function OfferBanner({ offer }: { offer: Offer }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="relative w-full overflow-hidden rounded-xl border border-[#ECECEC] bg-[#F5F5F5] px-5 py-4 text-[#222222] shadow-soft sm:px-6 sm:py-5"
+      className="relative w-full overflow-hidden rounded-xl border border-[#ECECEC] bg-[#F5F5F5] px-5 py-4 text-[#374151] shadow-soft sm:px-6 sm:py-5"
     >
       <div className="pointer-events-none absolute inset-0 bg-weave-light opacity-50" />
       <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-gold/15 blur-2xl" />
@@ -42,7 +42,7 @@ export default function OfferBanner({ offer }: { offer: Offer }) {
           <img src={offer.image} alt="" className="h-24 w-full rounded-lg object-cover md:w-24" />
         )}
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-gold text-gray-950 px-3 py-1 text-[10px] uppercase tracking-widest-x font-bold">
+          <div className="inline-flex items-center gap-2 rounded-full bg-gold text-[#374151] px-3 py-1 text-[10px] uppercase tracking-widest-x font-bold">
             <FaTag className="h-2.5 w-2.5" /> Limited Time
           </div>
           <h3 className="display mt-2 text-base font-semibold leading-tight">

@@ -138,7 +138,7 @@ export default function ContactForm({ defaultProduct = "" }: Props) {
         />
       </div>
 
-      {error && <p role="alert" className="rounded-[2px] border-l-2 border-[#FBAA00] bg-[#FFFBF2] px-4 py-3 text-sm text-[#1C1C1C]">{error}</p>}
+      {error && <p role="alert" className="rounded-[2px] border-l-2 border-[#FBAA00] bg-[#FFFBF2] px-4 py-3 text-sm text-[#374151]">{error}</p>}
 
       <button type="submit" disabled={submitting} className="lux-btn">
         <FaPaperPlane aria-hidden /> {submitting ? "Sending…" : "Send Enquiry"}

@@ -45,7 +45,7 @@ function BrandMark() {
       </span>
 
       <span className="min-w-0">
-        <span className="display block truncate text-[1.05rem] font-bold leading-none tracking-[-0.035em] text-black sm:text-xl">
+        <span className="display block truncate text-[1.05rem] font-bold leading-none tracking-[-0.035em] text-[#374151] sm:text-xl">
           Jai Export
         </span>
         <span className="mt-1.5 block truncate text-[8px] font-extrabold uppercase tracking-[0.24em] text-[#FFB900] sm:text-[9px]">
@@ -66,8 +66,8 @@ function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
       aria-controls="site-menu"
       className={`group flex h-10 items-center gap-2.5 rounded-full border px-3 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBAA00] focus-visible:ring-offset-2 xl:hidden ${
         open
-          ? "border-[#FBAA00] bg-[#FBAA00] text-[#2B2B2B]"
-          : "border-[#2B2B2B]/10 bg-white/70 text-[#2B2B2B] hover:border-[#FBAA00]/60 hover:bg-white"
+          ? "border-[#FBAA00] bg-[#FBAA00] text-[#374151]"
+          : "border-[#2B2B2B]/10 bg-white/70 text-[#374151] hover:border-[#FBAA00]/60 hover:bg-white"
       }`}
     >
       <span className="hidden text-[7px] font-extrabold uppercase tracking-[0.17em] sm:block">
@@ -201,10 +201,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-3 py-2 text-[9px] font-bold transition duration-300 2xl:px-3.5 ${
+                  className={`relative rounded-full px-3.5 py-2.5 text-xs font-bold transition duration-300 2xl:px-4 2xl:text-[13px] ${
                     active
-                      ? "bg-[#2B2B2B] text-white shadow-[0_8px_20px_-13px_rgba(32,32,32,0.9)]"
-                      : "text-[#666666] hover:bg-white/80 hover:text-[#2B2B2B]"
+                      ? "bg-[#579515] text-white shadow-[0_8px_20px_-13px_rgba(87,149,21,0.9)]"
+                      : "text-[#666666] hover:bg-white/80 hover:text-[#374151]"
                   }`}
                 >
                   <span className="relative z-10">{link.label}</span>
@@ -235,7 +235,7 @@ export default function Navbar() {
                 className="transition-transform duration-300 group-hover:scale-110"
               />
               {wishlistCount > 0 && (
-                <span className="absolute -right-1 -top-1 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-[#FBAA00] px-1 text-[7px] font-extrabold text-[#2B2B2B] ring-2 ring-white">
+                <span className="absolute -right-1 -top-1 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-[#FBAA00] px-1 text-[7px] font-extrabold text-[#374151] ring-2 ring-white">
                   {wishlistCount > 99 ? "99+" : wishlistCount}
                 </span>
               )}
@@ -245,7 +245,7 @@ export default function Navbar() {
               href={siteConfig.socials.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="group hidden h-10 items-center gap-2.5 rounded-full bg-[#FFB900] px-4 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#252525] shadow-[0_10px_25px_-15px_rgba(255,185,0,0.8)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2B2B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBAA00] focus-visible:ring-offset-2 lg:flex"
+              className="group hidden h-10 items-center gap-2.5 rounded-full bg-[#FFB900] px-4 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#374151] shadow-[0_10px_25px_-15px_rgba(255,185,0,0.8)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2B2B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBAA00] focus-visible:ring-offset-2 lg:flex"
             >
               <FaWhatsapp
                 aria-hidden="true"
@@ -291,7 +291,7 @@ export default function Navbar() {
               duration: reduceMotion ? 0 : 0.62,
               ease: [0.76, 0, 0.24, 1],
             }}
-            className="pointer-events-auto fixed inset-0 z-40 overflow-y-auto bg-white px-5 pb-10 pt-28 font-[family-name:var(--font-public-body)] text-[#1C1C1C] sm:px-8 xl:hidden"
+            className="pointer-events-auto fixed inset-0 z-40 overflow-y-auto bg-white px-5 pb-10 pt-28 font-[family-name:var(--font-public-body)] text-[#374151] sm:px-8 xl:hidden"
           >
             {/* Soft gold light, classic inset frame and a faint logo watermark. */}
             <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-[radial-gradient(70%_55%_at_100%_0%,rgba(251,170,0,0.16),transparent_70%),radial-gradient(50%_45%_at_0%_100%,rgba(251,170,0,0.1),transparent_70%)]" />
@@ -333,7 +333,7 @@ export default function Navbar() {
                           className={`group relative flex min-h-[76px] items-end justify-between border-b py-4 transition-colors duration-300 sm:min-h-[92px] ${
                             active
                               ? "border-[#FBAA00] text-[#B57A00]"
-                              : "border-[#EEE8DC] text-[#1C1C1C] hover:text-[#B57A00]"
+                              : "border-[#EEE8DC] text-[#374151] hover:text-[#B57A00]"
                           }`}
                         >
                           <span aria-hidden="true" className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gradient-to-r from-[#E89D00] via-[#FBAA00] to-[#FFC533] transition-transform duration-500 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
@@ -349,8 +349,8 @@ export default function Navbar() {
                             aria-hidden="true"
                             className={`mb-1 ml-2 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition duration-300 ${
                               active
-                                ? "border-[#FBAA00] bg-[#FBAA00] text-[#1C1C1C]"
-                                : "border-[#EEE8DC] text-[#B57A00] group-hover:-rotate-45 group-hover:border-[#FBAA00] group-hover:bg-[#FBAA00] group-hover:text-[#1C1C1C]"
+                                ? "border-[#FBAA00] bg-[#FBAA00] text-[#374151]"
+                                : "border-[#EEE8DC] text-[#B57A00] group-hover:-rotate-45 group-hover:border-[#FBAA00] group-hover:bg-[#FBAA00] group-hover:text-[#374151]"
                             }`}
                           >
                             <FaArrowRight className="h-2.5 w-2.5" />
@@ -375,7 +375,7 @@ export default function Navbar() {
                     </span>
                   )}
                   <div>
-                    <p className="font-[family-name:var(--font-public-heading)] text-base font-semibold text-[#1C1C1C]">
+                    <p className="font-[family-name:var(--font-public-heading)] text-base font-semibold text-[#374151]">
                       {siteConfig.name}
                     </p>
                     <p className="mt-1 font-[family-name:var(--font-public-heading)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B57A00]">
@@ -383,7 +383,7 @@ export default function Navbar() {
                     </p>
                   </div>
                 </div>
-                <p className="font-[family-name:var(--font-public-heading)] text-xl font-semibold leading-snug text-[#1C1C1C] sm:text-2xl">
+                <p className="font-[family-name:var(--font-public-heading)] text-xl font-semibold leading-snug text-[#374151] sm:text-2xl">
                   {siteConfig.tagline}
                 </p>
 
@@ -397,7 +397,7 @@ export default function Navbar() {
                         <Link
                           key={category.id}
                           href={`/products?category=${encodeURIComponent(category.slug)}`}
-                          className="rounded-full border border-[#FBAA00]/40 bg-white px-3.5 py-2 text-xs font-medium text-[#1C1C1C] transition duration-300 hover:-translate-y-0.5 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_10px_20px_-12px_rgba(251,170,0,0.9)]"
+                          className="rounded-full border border-[#FBAA00]/40 bg-white px-3.5 py-2 text-xs font-medium text-[#374151] transition duration-300 hover:-translate-y-0.5 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_10px_20px_-12px_rgba(251,170,0,0.9)]"
                         >
                           {category.name}
                         </Link>
@@ -409,7 +409,7 @@ export default function Navbar() {
                 <div className="grid grid-cols-2 gap-2.5 border-t border-[#EEE8DC] pt-5">
                   <Link
                     href="/products"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1C1C1C]/15 bg-white px-4 py-3 font-[family-name:var(--font-public-heading)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C1C1C] transition duration-300 hover:-translate-y-0.5 hover:border-[#FBAA00] hover:bg-[#FFF4D9] hover:text-[#B57A00]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1C1C1C]/15 bg-white px-4 py-3 font-[family-name:var(--font-public-heading)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#374151] transition duration-300 hover:-translate-y-0.5 hover:border-[#FBAA00] hover:bg-[#FFF4D9] hover:text-[#B57A00]"
                   >
                     <FaSearch aria-hidden="true" />
                     Products
@@ -418,7 +418,7 @@ export default function Navbar() {
                     href={siteConfig.socials.whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FBAA00] px-4 py-3 font-[family-name:var(--font-public-heading)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C1C1C] shadow-[0_12px_24px_-14px_rgba(251,170,0,0.95)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#1C1C1C] hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FBAA00] px-4 py-3 font-[family-name:var(--font-public-heading)] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#374151] shadow-[0_12px_24px_-14px_rgba(251,170,0,0.95)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#1C1C1C] hover:text-white"
                   >
                     <FaWhatsapp aria-hidden="true" className="h-3.5 w-3.5" />
                     WhatsApp

@@ -1,0 +1,100 @@
+/* Flip card: front shows the full certificate, back shows its details. */
+.card {
+  perspective: 1400px;
+  aspect-ratio: 3 / 4;
+  outline: none;
+  cursor: pointer;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Hover only flips on devices that really hover; touch uses the tap toggle. */
+@media (hover: hover) {
+  .card:hover .inner { transform: rotateY(180deg); }
+}
+.card:focus-within .inner,
+.flipped .inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #eee8dc;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: 0 24px 50px -36px rgba(28, 28, 28, 0.45);
+}
+
+.frontImage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.frontLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #eee8dc;
+  background: #fffbf2;
+  padding: 10px 14px;
+}
+
+.back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(251, 170, 0, 0.18), transparent 60%),
+    #1c1c1c;
+  border-color: rgba(251, 170, 0, 0.35);
+  color: #fff;
+}
+
+.backBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 4px;
+}
+
+.backLink {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: #fbaa00;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #374151;
+  transition: background-color 0.3s, color 0.3s;
+}
+.backLink:hover,
+.backLink:focus-visible { background: #fff; outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+}

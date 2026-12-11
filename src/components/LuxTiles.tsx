@@ -54,7 +54,7 @@ export function ProductTile({ product, categoryLabel }: ProductTileProps) {
     <Link href={`/products/${product.slug}`} className="lux-tile lux-hover">
       <div className="lux-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {product.images[0] ? <img src={product.images[0]} alt={product.name} loading="lazy" /> : <span className="absolute inset-0 grid place-items-center p-6 text-center font-semibold text-[#1c1c1c]">{product.name}</span>}
+        {product.images[0] ? <img src={product.images[0]} alt={product.name} loading="lazy" /> : <span className="absolute inset-0 grid place-items-center p-6 text-center font-semibold text-[#374151]">{product.name}</span>}
         <span className="lux-tile-cta" aria-hidden>View details <FaArrowRight /></span>
       </div>
       <div className="lux-tile-body">

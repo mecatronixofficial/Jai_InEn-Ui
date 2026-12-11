@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaCheckCircle, FaGlobeAsia, FaIndustry, FaPencilRuler, FaRecycle, FaShieldAlt } from "react-icons/fa";
+import { FaArrowRight, FaGlobeAsia, FaIndustry, FaPencilRuler, FaRecycle, FaShieldAlt } from "react-icons/fa";
 
 import HeroSlider from "@/components/HeroSlider";
-import HomeCertificates from "@/components/HomeCertificates";
 import ManagedSectionImage from "@/components/ManagedSectionImage";
-import { loadCategories, loadProducts } from "@/lib/data";
+import { loadProducts } from "@/lib/data";
 import { siteConfig } from "@/data/site";
 import styles from "./home.module.css";
 
@@ -31,17 +29,6 @@ export const metadata: Metadata = {
 
 /** Request-a-quote target: the enquiry form section on the contact page. */
 const QUOTE_HREF = "/contact#enquiry";
-
-/** Hosts allowed by `images.remotePatterns` in next.config.js can be optimised by next/image. */
-const OPTIMISABLE_HOSTS = new Set(["res.cloudinary.com", "images.unsplash.com", "plus.unsplash.com"]);
-function canOptimise(src: string) {
-  if (src.startsWith("/")) return true;
-  try {
-    return OPTIMISABLE_HOSTS.has(new URL(src).hostname);
-  } catch {
-    return false;
-  }
-}
 
 const evolutionHighlights = [
   {
@@ -98,31 +85,20 @@ const partnerFeatures = [
   { Icon: FaGlobeAsia, title: "Global Export Capabilities", description: "Reliable manufacturing and export coordination." },
 ];
 
-/**
- * Testing/inspection standards already stated in the company's existing content
- * (certificate logos themselves come from the CMS via HomeCertificates).
- */
-const qualityStandards = ["REACH compliant", "AZO free", "AQL 2.5 / 4.0 inspection"];
-
 export default async function HomePage() {
-  const [categoryData, productData] = await Promise.all([loadCategories(), loadProducts()]);
+  const productData = await loadProducts();
 
-  const categories = (categoryData ?? []).filter((category) => category?.name && category?.slug);
   const heroProducts = (productData ?? [])
     .filter((product) => Boolean(product.images?.[0]))
     .slice(0, 8)
     .map((product) => ({ id: product.id, name: product.name, slug: product.slug, image: product.images[0] }));
 
-  // Only verified figures from the company profile; the category count is shown
-  // only when the catalogue has actually loaded.
+  // Only verified figures from the company profile.
   const established = Number(siteConfig.established);
   const years = Number.isFinite(established) ? new Date().getFullYear() - established : 0;
   const keyStats = [
     years > 0 && { value: `${years}+`, label: "Years of experience" },
-    { value: "Europe & Japan", label: "Export markets" },
-    categories.length > 0
-      ? { value: String(categories.length), label: "Product categories" }
-      : { value: "133,689 sq. ft.", label: "Manufacturing infrastructure" },
+    { value: "Global", label: "Export markets" },
     { value: "375,000 m", label: "Monthly production capacity" },
   ].filter((stat): stat is { value: string; label: string } => Boolean(stat));
 
@@ -154,56 +130,6 @@ export default async function HomePage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      {/* 3. Product collections */}
-      <section className={styles.section} aria-labelledby="collections-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <p className={styles.label}>Our collections</p>
-              <h2 id="collections-title">Explore Our <span>Product Collections</span></h2>
-              <p className={styles.subtitle}>Thoughtfully crafted home textiles for every space.</p>
-            </div>
-            <Link href="/products" className={styles.secondary}>View All Products <FaArrowRight aria-hidden /></Link>
-          </div>
-          {categories.length > 0 ? (
-            <div className={styles.collectionGrid}>
-              {categories.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/products?category=${encodeURIComponent(category.slug)}`}
-                  className={styles.collectionCard}
-                  aria-label={`Explore the ${category.name} collection`}
-                >
-                  <span className={styles.collectionMedia}>
-                    {category.image ? (
-                      <Image
-                        src={category.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 400px"
-                        className={styles.photo}
-                        unoptimized={!canOptimise(category.image)}
-                      />
-                    ) : (
-                      <span className={styles.imagePlaceholder} aria-hidden>{category.name}</span>
-                    )}
-                  </span>
-                  <span className={styles.collectionCaption}>
-                    <span className={styles.collectionName}>{category.name}</span>
-                    <span className={styles.collectionLink} aria-hidden><span className={styles.collectionLinkText}>Explore Collection</span> <FaArrowRight /></span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p className={styles.emptyState}>
-              Our collections are being updated. <Link href="/products">Browse all products</Link> or{" "}
-              <Link href={QUOTE_HREF}>request our latest catalogue</Link>.
-            </p>
-          )}
-        </div>
       </section>
 
       {/* History & evolution */}
@@ -268,25 +194,6 @@ export default async function HomePage() {
               <Link href="/sustainability" className={styles.secondary}>Our Sustainability Approach <FaArrowRight aria-hidden /></Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 6. Quality & certifications */}
-      <section className={styles.section} aria-labelledby="quality-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <p className={styles.label}>Quality &amp; certifications</p>
-              <h2 id="quality-title">Committed to International <span>Quality Standards</span></h2>
-            </div>
-            <Link href="/certifications" className={styles.secondary}>View Certifications <FaArrowRight aria-hidden /></Link>
-          </div>
-          <ul className={styles.standards} aria-label="Applicable quality standards">
-            {qualityStandards.map((standard) => (
-              <li key={standard}><FaCheckCircle aria-hidden />{standard}</li>
-            ))}
-          </ul>
-          <HomeCertificates />
         </div>
       </section>
 

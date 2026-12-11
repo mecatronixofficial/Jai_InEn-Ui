@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   {specs.map(([label, value]) => (
                     <div key={label} className="lux-row border-b border-[#EEE8DC] px-4 py-4">
                       <dt className="lux-kicker !text-[10px]">{label}</dt>
-                      <dd className="mt-1 font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#1C1C1C]">{value}</dd>
+                      <dd className="mt-1 font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#374151]">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -76,7 +76,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
               <div className="mt-9"><ProductActions product={product} /></div>
 
-              <div className="mt-8 flex items-start gap-4 rounded-[2px] border-l-2 border-[#FBAA00] bg-[#FFFBF2] px-5 py-4 text-sm leading-6 text-[#1C1C1C]">
+              <div className="mt-8 flex items-start gap-4 rounded-[2px] border-l-2 border-[#FBAA00] bg-[#FFFBF2] px-5 py-4 text-sm leading-6 text-[#374151]">
                 <FaLeaf aria-hidden className="mt-1 h-4 w-4 shrink-0 text-[#B57A00]" />
                 Contact us for specifications, custom development, quantities and buyer documentation.
               </div>

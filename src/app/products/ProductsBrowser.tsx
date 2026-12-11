@@ -67,7 +67,7 @@ export default function ProductsBrowser() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search by product name"
-                className="w-full rounded-full border border-[#FBAA00]/40 bg-white py-3 pl-11 pr-5 text-sm text-[#1C1C1C] outline-none transition duration-300 placeholder:text-[#A6A097] hover:border-[#FBAA00] focus:border-[#FBAA00] focus:shadow-[0_0_0_4px_rgba(251,170,0,0.14)]"
+                className="w-full rounded-full border border-[#FBAA00]/40 bg-white py-3 pl-11 pr-5 text-sm text-[#374151] outline-none transition duration-300 placeholder:text-[#A6A097] hover:border-[#FBAA00] focus:border-[#FBAA00] focus:shadow-[0_0_0_4px_rgba(251,170,0,0.14)]"
               />
             </label>
           </div>
@@ -84,7 +84,7 @@ export default function ProductsBrowser() {
                   onClick={() => setCategory(item.slug)}
                   className={`shrink-0 rounded-full border px-5 py-2.5 font-[family-name:var(--lux-heading)] text-[11px] font-semibold uppercase tracking-[0.14em] transition duration-300 ${
                     active
-                      ? "border-[#FBAA00] bg-[#FBAA00] text-[#1C1C1C] shadow-[0_6px_0_rgba(181,122,0,0.22)]"
+                      ? "border-[#FBAA00] bg-[#FBAA00] text-[#374151] shadow-[0_6px_0_rgba(181,122,0,0.22)]"
                       : "border-[#FBAA00]/35 bg-white text-[#B57A00] hover:-translate-y-0.5 hover:border-[#FBAA00] hover:bg-[#FFF4D9]"
                   }`}
                 >
@@ -126,7 +126,7 @@ export default function ProductsBrowser() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={product.images[0]} alt={product.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                         )}
-                        <span aria-hidden className="absolute right-2.5 top-2.5 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-[#FBAA00] text-[#1C1C1C] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                        <span aria-hidden className="absolute right-2.5 top-2.5 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-[#FBAA00] text-[#374151] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                           <FaArrowRight className="h-3 w-3 -rotate-45" />
                         </span>
                       </div>
@@ -134,7 +134,7 @@ export default function ProductsBrowser() {
                         <div className="font-[family-name:var(--lux-heading)] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B57A00]">
                           {categoryName(product.category)}
                         </div>
-                        <h3 className="lux-serif mt-1.5 text-lg text-[#1C1C1C] underline decoration-[#FBAA00]/50 underline-offset-4 transition-colors duration-300 group-hover:text-[#B57A00] group-hover:decoration-[#FBAA00]">
+                        <h3 className="lux-serif mt-1.5 text-lg text-[#374151] underline decoration-[#FBAA00]/50 underline-offset-4 transition-colors duration-300 group-hover:text-[#B57A00] group-hover:decoration-[#FBAA00]">
                           {product.name}
                         </h3>
                       </div>

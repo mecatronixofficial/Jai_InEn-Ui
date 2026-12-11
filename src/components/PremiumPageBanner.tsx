@@ -21,24 +21,28 @@ const DEFAULT_BANNER = "/images/contact/contact-textile-banner-v3.png";
 
 /** Compact responsive banner shared by every inner page. */
 export default function PremiumPageBanner({ eyebrow, title, current, parent, bgImage = DEFAULT_BANNER, pageKey, actions, titleOnly = false }: PremiumPageBannerProps) {
-  const [bannerImage, setBannerImage] = useState(bgImage);
+  // Wait for the admin banner before showing any image, so the built-in fallback
+  // never flashes up first; the fallback is used only when no banner is set.
+  const [bannerImage, setBannerImage] = useState<string | null>(null);
   const resolvedPageKey = pageKey || current.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
   useEffect(() => {
     let active = true;
-    setBannerImage(bgImage);
+    setBannerImage(null);
     api.publicPageBanner(resolvedPageKey)
       .then((banner) => {
-        if (active && banner?.image) setBannerImage(banner.image);
+        if (active) setBannerImage(banner?.image || bgImage);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setBannerImage(bgImage);
+      });
     return () => { active = false; };
   }, [bgImage, resolvedPageKey]);
 
   return (
     <section data-page-banner={resolvedPageKey} className={`lux-banner${titleOnly ? " lux-banner--title-only" : ""}`} aria-labelledby={`${resolvedPageKey}-banner-title`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={bannerImage} src={bannerImage} alt="" fetchPriority="high" className="lux-banner-image" onError={() => setBannerImage((image) => (image === DEFAULT_BANNER ? image : DEFAULT_BANNER))} />
+      {bannerImage && <img key={bannerImage} src={bannerImage} alt="" fetchPriority="high" className="lux-banner-image" onError={() => setBannerImage((image) => (image === DEFAULT_BANNER ? image : DEFAULT_BANNER))} />}
       <div className="lux-banner-shade" aria-hidden />
       <div className="lux-banner-frame" aria-hidden />
 

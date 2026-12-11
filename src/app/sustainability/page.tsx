@@ -78,7 +78,7 @@ const pillars = [
     number: "05",
     title: "Ethical manufacturing",
     slotKey: "ethical-manufacturing",
-    image: "/images/sustainability/solar.jpeg",
+    image: "/images/sustainability/ethical-manufacturing-in-sportswear-what-to-check-7805689.avif",
     summary: "Responsible workplace practices support the people behind every product and strengthen accountability across our operation.",
     points: ["Audited facilities", "Fair workplace practices", "Responsible sourcing"],
   },
@@ -167,7 +167,7 @@ export default function SustainabilityPage() {
                 </div>
               ))}
             </div>
-            <blockquote className="mt-4 border-l-2 border-[#FBAA00] pl-4 font-[family-name:var(--lux-heading)] text-sm font-medium italic leading-relaxed text-[#1C1C1C] md:text-base">
+            <blockquote className="mt-4 border-l-2 border-[#FBAA00] pl-4 font-[family-name:var(--lux-heading)] text-sm font-medium italic leading-relaxed text-[#374151] md:text-base">
               Sustainability is not a separate programme. It is a more thoughtful way to design, make, pack and move every textile collection.
             </blockquote>
           </div>
@@ -190,7 +190,7 @@ export default function SustainabilityPage() {
               <article key={title} className={`lux-card lux-hover flex flex-col !p-0 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
                 <div className="lux-media h-40 !rounded-b-none md:h-44">
                   <ManagedSectionImage pageKey="sustainability" slotKey={slotKey} fallbackImage={image} alt="" ariaHidden className="absolute inset-0" />
-                  <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 font-[family-name:var(--lux-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#1C1C1C]">Pillar {number}</span>
+                  <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 font-[family-name:var(--lux-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#374151]">Pillar {number}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-4 md:p-5">
                   <span className="lux-icon lux-icon--sm -mt-14"><Icon /></span>

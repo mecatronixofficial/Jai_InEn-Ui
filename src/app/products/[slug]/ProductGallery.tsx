@@ -29,7 +29,7 @@ export default function ProductGallery({
           />
         </AnimatePresence>
         {images.length > 1 && (
-          <span className="absolute bottom-4 right-4 z-10 rounded-full bg-white/95 px-3.5 py-1.5 font-[family-name:var(--lux-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#1C1C1C]">
+          <span className="absolute bottom-4 right-4 z-10 rounded-full bg-white/95 px-3.5 py-1.5 font-[family-name:var(--lux-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#374151]">
             {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
           </span>
         )}

@@ -49,8 +49,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="font-sans bg-cream-50 text-ink">
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans bg-cream-50 text-ink" suppressHydrationWarning>
         <Navbar />
         <main className="public-page min-h-screen">{children}</main>
         <Footer />

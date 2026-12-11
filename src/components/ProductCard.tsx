@@ -142,13 +142,13 @@ export default function ProductCard({
 
         <div className="pointer-events-none absolute left-3 top-3 z-20 flex max-w-[calc(100%-4rem)] flex-wrap gap-1.5">
           {product.newArrival && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.17em] text-[#2B2B2B] shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.17em] text-[#374151] shadow-sm backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB900]" />
               New
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded-full bg-[#FBAA00] px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.15em] text-[#2B2B2B] shadow-sm">
+            <span className="rounded-full bg-[#FBAA00] px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.15em] text-[#374151] shadow-sm">
               Save {discount}%
             </span>
           )}
@@ -172,7 +172,7 @@ export default function ProductCard({
             event.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className="absolute right-3 top-3 z-30 grid h-9 w-9 place-items-center rounded-full border border-white/60 bg-white/90 text-[#2B2B2B] shadow-[0_10px_25px_-15px_rgba(32,32,32,0.8)] backdrop-blur-md transition duration-300 hover:scale-105 hover:border-[#FBAA00] hover:bg-[#FBAA00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBAA00] focus-visible:ring-offset-2 motion-reduce:transform-none"
+          className="absolute right-3 top-3 z-30 grid h-9 w-9 place-items-center rounded-full border border-white/60 bg-white/90 text-[#374151] shadow-[0_10px_25px_-15px_rgba(32,32,32,0.8)] backdrop-blur-md transition duration-300 hover:scale-105 hover:border-[#FBAA00] hover:bg-[#FBAA00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBAA00] focus-visible:ring-offset-2 motion-reduce:transform-none"
         >
           {isSaved ? (
             <FaHeart aria-hidden="true" className="h-3.5 w-3.5 text-[#B57A00]" />
@@ -188,7 +188,7 @@ export default function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Enquire about ${product.name} on WhatsApp`}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-[#FBAA00] px-3 py-2.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#2B2B2B] shadow-[0_12px_30px_-16px_rgba(0,0,0,0.75)] transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2B2B2B]"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-[#FBAA00] px-3 py-2.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#374151] shadow-[0_12px_30px_-16px_rgba(0,0,0,0.75)] transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2B2B2B]"
             >
               <FaWhatsapp aria-hidden="true" className="h-3.5 w-3.5" />
               Enquire on WhatsApp
@@ -216,7 +216,7 @@ export default function ProductCard({
           )}
 
           {hasRating && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#FFF7E5] px-2 py-1 text-[9px] font-bold text-[#2B2B2B]">
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#FFF7E5] px-2 py-1 text-[9px] font-bold text-[#374151]">
               <FaStar aria-hidden="true" className="h-2.5 w-2.5 text-[#FBAA00]" />
               {product.rating}
               {hasReviews && (
@@ -227,7 +227,7 @@ export default function ProductCard({
         </div>
 
         <h3
-          className={`display line-clamp-2 font-semibold leading-[1.15] text-[#2B2B2B] transition-colors duration-300 group-hover:text-[#D79000] ${
+          className={`display line-clamp-2 font-semibold leading-[1.15] text-[#374151] transition-colors duration-300 group-hover:text-[#D79000] ${
             compact ? "mt-2 text-[1.05rem]" : "mt-2.5 text-xl"
           }`}
         >
@@ -253,7 +253,7 @@ export default function ProductCard({
             {showPrice && currentPrice > 0 && (
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span
-                  className={`font-extrabold tracking-tight text-[#2B2B2B] ${
+                  className={`font-extrabold tracking-tight text-[#374151] ${
                     compact ? "text-sm" : "text-lg"
                   }`}
                 >
@@ -295,7 +295,7 @@ export default function ProductCard({
             )}
           </div>
 
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#2B2B2B]/10 bg-[#F7F3E9] text-[#2B2B2B] transition duration-300 group-hover:rotate-[-8deg] group-hover:border-[#FBAA00] group-hover:bg-[#FBAA00] motion-reduce:transform-none">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#2B2B2B]/10 bg-[#F7F3E9] text-[#374151] transition duration-300 group-hover:rotate-[-8deg] group-hover:border-[#FBAA00] group-hover:bg-[#FBAA00] motion-reduce:transform-none">
             <FaArrowRight aria-hidden="true" className="h-3 w-3" />
           </span>
         </div>

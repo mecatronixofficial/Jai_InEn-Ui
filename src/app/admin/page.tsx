@@ -198,7 +198,7 @@ export default function AdminDashboardPage() {
           <Link
             key={href}
             href={href}
-            className="group flex items-center gap-4 rounded-2xl border border-[#ECECEC] bg-white p-5 text-[#222222] shadow-soft transition hover:-translate-y-1 hover:border-[#FBAA00]/50"
+            className="group flex items-center gap-4 rounded-2xl border border-[#ECECEC] bg-white p-5 text-[#374151] shadow-soft transition hover:-translate-y-1 hover:border-[#FBAA00]/50"
           >
             <div className="grid h-11 w-11 place-items-center rounded-xl bg-gold text-gray-950 group-hover:scale-105 transition">
               <Icon className="h-4 w-4" />

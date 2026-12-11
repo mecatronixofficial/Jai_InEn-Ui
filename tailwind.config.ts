@@ -43,7 +43,7 @@ const config: Config = {
         },
         // Neutral typography
         ink: {
-          DEFAULT: "#222222",
+          DEFAULT: "#374151",
           soft: "#666666",
           muted: "#737373",
         },

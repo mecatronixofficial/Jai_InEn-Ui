@@ -62,7 +62,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-cream-50 flex">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#ECECEC] bg-white text-[#222222] lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#ECECEC] bg-white text-[#374151] lg:flex">
         <div className="border-b border-[#ECECEC] px-6 py-6">
           <Link href="/admin" className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-full bg-gold text-gray-950 font-display text-xl">
@@ -144,7 +144,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile nav strip */}
-        <nav className="no-scrollbar overflow-x-auto border-b border-[#ECECEC] bg-white text-[#222222] lg:hidden">
+        <nav className="no-scrollbar overflow-x-auto border-b border-[#ECECEC] bg-white text-[#374151] lg:hidden">
           <div className="flex gap-1 px-2 py-2">
             {navItems.map(({ href, label, Icon, exact }) => {
               const active = exact ? pathname === href : pathname.startsWith(href);

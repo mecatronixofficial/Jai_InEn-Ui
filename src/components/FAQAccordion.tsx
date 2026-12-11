@@ -43,14 +43,14 @@ export default function FAQAccordion({
                 <span className={`lux-num !text-[28px] ${isOpen ? "!text-[#FBAA00] ![-webkit-text-stroke-color:#FBAA00]" : ""}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className={`font-[family-name:var(--lux-heading)] text-[17px] font-semibold leading-snug transition-colors duration-300 ${isOpen ? "text-[#B57A00]" : "text-[#1C1C1C] group-hover:text-[#B57A00]"}`}>
+                <span className={`font-[family-name:var(--lux-heading)] text-[17px] font-semibold leading-snug transition-colors duration-300 ${isOpen ? "text-[#B57A00]" : "text-[#374151] group-hover:text-[#B57A00]"}`}>
                   {item.question}
                 </span>
               </span>
               <span
                 className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
                   isOpen
-                    ? "rotate-45 border-[#FBAA00] bg-[#FBAA00] text-[#1C1C1C]"
+                    ? "rotate-45 border-[#FBAA00] bg-[#FBAA00] text-[#374151]"
                     : "border-[#EEE8DC] text-[#B57A00] group-hover:border-[#FBAA00] group-hover:rotate-90"
                 }`}
               >

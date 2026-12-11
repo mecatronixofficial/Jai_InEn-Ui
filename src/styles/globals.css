@@ -16,7 +16,7 @@
   --gold: #FBAA00;
   --gold-light: #FBAA00;
   --cream: #FFFFFF;
-  --ink: #222222;
+  --ink: #374151;
 }
 
 html {
@@ -34,7 +34,7 @@ body {
 /* Selection */
 ::selection {
   background: var(--brand-gold);
-  color: #222222;
+  color: #374151;
 }
 
 /* Scrollbar */
@@ -63,7 +63,7 @@ body {
     @apply btn bg-gold text-white hover:bg-gold-dark shadow-warm;
   }
   .btn-outline {
-    @apply btn border border-[#FFB900] text-[#B57A00] hover:bg-[#FFB900] hover:text-[#252525];
+    @apply btn border border-[#FFB900] text-[#B57A00] hover:bg-[#FFB900] hover:text-[#374151];
   }
   .btn-ghost {
     @apply btn text-ink hover:text-gold-dark;

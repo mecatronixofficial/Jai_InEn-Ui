@@ -22,7 +22,6 @@ import PremiumTeamwork from "@/components/PremiumTeamwork";
 import ManagedSectionImage from "@/components/ManagedSectionImage";
 import SectionTitle from "@/components/SectionTitle";
 import { siteConfig, stats } from "@/data/site";
-import { loadProducts } from "@/lib/data";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -97,22 +96,7 @@ const facilities = [
   },
 ];
 
-export default async function AboutPage() {
-  const showcaseProducts = (await loadProducts())
-    .filter((product) => Boolean(product.images?.[0]))
-    .slice(0, 3);
-
-  const businessInfo = [
-    ["Nature of Business", siteConfig.natureOfBusiness],
-    ["Additional Business", siteConfig.additionalBusiness.join(", ")],
-    ["CEO", siteConfig.ceo],
-    ["GST Registration Date", siteConfig.gstSince],
-    ["Legal Status", siteConfig.legalStatus],
-    ["Year Established", siteConfig.established],
-    ["Location", `${siteConfig.address.city}, ${siteConfig.address.state}`],
-    ["Working Hours", siteConfig.workingHours],
-  ];
-
+export default function AboutPage() {
   return (
     <div className={`lux-page ${styles.about}`}>
       <PremiumPageBanner
@@ -140,8 +124,8 @@ export default async function AboutPage() {
               <ManagedSectionImage pageKey="about" slotKey="story-secondary" fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/v1787643046/Screenshot_2026-08-25_124048_bgxa68.png" alt="Finished cotton home textiles" className="absolute inset-0" />
             </div>
             <div className="absolute -left-2 top-6 rounded-[2px] bg-[#FBAA00] px-4 py-3 transition duration-500 hover:-translate-y-1">
-              <div className="font-[family-name:var(--lux-heading)] text-2xl font-bold text-[#1C1C1C]">{siteConfig.established}</div>
-              <div className="mt-1 font-[family-name:var(--lux-heading)] text-[9px] font-semibold uppercase tracking-[0.2em] text-[#1C1C1C]/70">Established</div>
+              <div className="font-[family-name:var(--lux-heading)] text-2xl font-bold text-[#374151]">{siteConfig.established}</div>
+              <div className="mt-1 font-[family-name:var(--lux-heading)] text-[9px] font-semibold uppercase tracking-[0.2em] text-[#374151]/70">Established</div>
             </div>
           </div>
 
@@ -155,11 +139,11 @@ export default async function AboutPage() {
 
             <div className="grid gap-3 text-sm leading-relaxed md:text-base">
               <p>
-                <strong className="font-semibold text-[#1C1C1C]">Launch of Jai Export Enterprises (1996) — The Modernization:</strong>{" "}
+                <strong className="font-semibold text-[#374151]">Launch of Jai Export Enterprises (1996) — The Modernization:</strong>{" "}
                 Family textile expertise became Jai Export Enterprises in 1996. Modern stitching capacity helped bring Karur-made table, kitchen and bed linen to international buyers.
               </p>
               <p>
-                <strong className="font-semibold text-[#1C1C1C]">Tech-Driven, Global Pioneers (The Present &amp; Future):</strong>{" "}
+                <strong className="font-semibold text-[#374151]">Tech-Driven, Global Pioneers (The Present &amp; Future):</strong>{" "}
                 From Karur Textile Park, we combine sustainable materials, technology-led quality control and digital sampling to deliver large orders reliably, supported by three generations of experience and ethical practices.
               </p>
             </div>
@@ -168,7 +152,7 @@ export default async function AboutPage() {
               {values.map(({ label, value }) => (
                 <div key={label} className="lux-row border-b border-[#EEE8DC] px-3 py-3">
                   <dt className="lux-kicker !text-[10px]">{label}</dt>
-                  <dd className="mt-1 font-[family-name:var(--lux-heading)] text-sm font-semibold !leading-relaxed md:text-base text-[#1C1C1C]">{value}</dd>
+                  <dd className="mt-1 font-[family-name:var(--lux-heading)] text-sm font-semibold !leading-relaxed md:text-base text-[#374151]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -191,58 +175,32 @@ export default async function AboutPage() {
       {/* Founder */}
       <section className="lux-section">
         <div className="lux-container">
-          <div className="lux-panel grid items-center gap-6 !p-0 md:grid-cols-[1.25fr_0.75fr]">
-            <div className="p-6 md:p-8">
+          <div className="lux-panel mx-auto grid max-w-4xl items-center gap-0 !p-0 md:grid-cols-[1.35fr_0.65fr]">
+            <div className="p-5 md:p-6">
               <p className="lux-eyebrow">From the founder</p>
-              <FaQuoteLeft aria-hidden className="mt-4 h-8 w-8 text-[#FBAA00]" />
-              <blockquote className="mt-4 font-[family-name:var(--lux-heading)] text-lg font-medium !leading-relaxed text-[#1C1C1C] md:text-xl">
+              <FaQuoteLeft aria-hidden className="mt-3 h-6 w-6 text-[#FBAA00]" />
+              <blockquote className="mt-3 font-[family-name:var(--lux-heading)] text-base font-medium !leading-relaxed text-[#374151] md:text-lg">
                 &ldquo;We started {siteConfig.name} Textile with one principle — make cloth we&apos;d be happy to use ourselves, and sell it at a price we&apos;d pay. Thirty years later, that principle hasn&apos;t changed. Every reorder from a wholesale partner is a vote of confidence we take seriously.&rdquo;
               </blockquote>
-              <div className="mt-5 flex items-center gap-4 border-t border-[#EEE8DC] pt-4">
-                <span className="h-12 w-[3px] bg-[#FBAA00]" />
+              <div className="mt-4 flex items-center gap-3 border-t border-[#EEE8DC] pt-3">
+                <span className="h-10 w-[3px] bg-[#FBAA00]" />
                 <div>
-                  <div className="font-[family-name:var(--lux-heading)] text-lg font-semibold text-[#1C1C1C]">{siteConfig.ceo}</div>
+                  <div className="font-[family-name:var(--lux-heading)] text-base font-semibold text-[#374151]">{siteConfig.ceo}</div>
                   <div className="lux-kicker mt-1 !text-[10px]">Founder &amp; CEO</div>
                 </div>
               </div>
             </div>
-            <div className={`lux-media relative h-full min-h-[260px] !rounded-none ${styles.founderMedia}`}>
+            <div className={`lux-media relative h-full min-h-[220px] !rounded-none ${styles.founderMedia}`}>
               <ManagedSectionImage pageKey="about" slotKey="founder" fallbackImage="https://images.unsplash.com/photo-1542178243-bc20204b769f?w=700&auto=format&fit=crop&q=85" alt="Founder" className={`absolute inset-0 ${styles.founderImage}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-[#100D08]/70 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 rounded-[2px] border border-white/25 bg-[#100D08]/55 px-5 py-3 backdrop-blur-md">
-                <span className="font-[family-name:var(--lux-heading)] text-2xl font-bold text-white">30+</span>
+              <div className="absolute bottom-4 left-4 rounded-[2px] border border-white/25 bg-[#100D08]/55 px-4 py-2 backdrop-blur-md">
+                <span className="font-[family-name:var(--lux-heading)] text-xl font-bold text-white">30+</span>
                 <span className="ml-3 font-[family-name:var(--lux-heading)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FFC533]">Years experience</span>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {showcaseProducts.length > 0 && (
-        <section className="lux-section">
-          <div className="lux-container">
-            <SectionTitle
-              eyebrow="Made in Karur"
-              title={<>Craftsmanship you can <span>see and feel</span></>}
-              description="A closer look at selected home textiles from our current product collection."
-              className="!mb-5"
-            />
-            <div className={styles.productShowcase}>
-              {showcaseProducts.map((product, index) => (
-                <Link
-                  key={product.id}
-                  href={`/products/${product.slug}`}
-                  className={`${styles.productStory} ${index === 0 ? styles.productStoryFeatured : ""}`}
-                  aria-label={`View ${product.name}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={product.images[0]} alt={product.name} loading="lazy" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Quality, mission & vision */}
       <section className="lux-section">
@@ -310,44 +268,6 @@ export default async function AboutPage() {
                 <p className="mt-2 text-sm !leading-relaxed md:text-base">{description}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Business information */}
-      <section className="lux-section">
-        <div className="lux-container grid gap-4 md:gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <SectionTitle eyebrow="At a glance" title={<>Business <span>information</span></>} description="Every important detail, clearly presented and on the record." className="!mb-5" />
-              <div className="lux-card lux-card--wash inline-flex items-center gap-4 !py-4">
-                <span className="lux-stat text-4xl">{String(businessInfo.length).padStart(2, "0")}</span>
-                <span className="lux-kicker max-w-[8rem] !leading-5">Verified company facts</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-8">
-            <div className="overflow-hidden rounded-[4px] border border-[#EEE8DC] bg-white transition-shadow duration-500 hover:shadow-[0_30px_60px_-34px_rgba(181,122,0,0.55)]">
-              <div className="flex items-center justify-between border-b border-[#EEE8DC] bg-[#FFFBF2] px-5 py-4 sm:px-6">
-                <div>
-                  <p className="lux-kicker !text-[10px]">Official company dossier</p>
-                  <h3 className="mt-1 text-lg">Business registry</h3>
-                </div>
-                <span className="lux-icon lux-icon--sm"><FaIndustry /></span>
-              </div>
-              <dl className="grid sm:grid-cols-2">
-                {businessInfo.map(([label, value], index) => (
-                  <div key={label} className={`lux-row flex gap-3 border-[#EEE8DC] px-5 py-4 sm:px-6 ${index < businessInfo.length - 2 ? "border-b" : index < businessInfo.length - 1 ? "border-b sm:border-b-0" : ""} ${index % 2 === 0 ? "sm:border-r" : ""}`}>
-                    <span className="font-[family-name:var(--lux-heading)] text-xs font-semibold text-[#B57A00]">{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <dt className="lux-kicker !text-[10px]">{label}</dt>
-                      <dd className="mt-1 font-[family-name:var(--lux-heading)] text-sm font-semibold !leading-relaxed md:text-base text-[#1C1C1C]">{value}</dd>
-                    </div>
-                  </div>
-                ))}
-              </dl>
-            </div>
           </div>
         </div>
       </section>

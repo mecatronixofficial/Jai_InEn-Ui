@@ -46,7 +46,7 @@ export default function TestimonialSlider({ items }: { items: Testimonial[] }) {
             ))}
           </div>
 
-          <blockquote className="font-[family-name:var(--lux-heading)] text-lg font-medium leading-[1.7] text-[#1C1C1C] sm:text-[22px]">
+          <blockquote className="font-[family-name:var(--lux-heading)] text-lg font-medium leading-[1.7] text-[#374151] sm:text-[22px]">
             &ldquo;{t.review}&rdquo;
           </blockquote>
 
@@ -55,12 +55,12 @@ export default function TestimonialSlider({ items }: { items: Testimonial[] }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={t.image} alt={t.name} className="h-14 w-14 rounded-full object-cover shadow-[0_0_0_5px_#fff,0_0_0_6px_#FBAA00]" />
             ) : (
-              <div className="grid h-14 w-14 place-items-center rounded-full bg-[#FBAA00] font-[family-name:var(--lux-heading)] text-xl font-semibold text-[#1C1C1C] shadow-[0_0_0_5px_#fff,0_0_0_6px_#FBAA00]">
+              <div className="grid h-14 w-14 place-items-center rounded-full bg-[#FBAA00] font-[family-name:var(--lux-heading)] text-xl font-semibold text-[#374151] shadow-[0_0_0_5px_#fff,0_0_0_6px_#FBAA00]">
                 {t.name.charAt(0)}
               </div>
             )}
             <div>
-              <div className="font-[family-name:var(--lux-heading)] font-semibold text-[#1C1C1C]">{t.name}</div>
+              <div className="font-[family-name:var(--lux-heading)] font-semibold text-[#374151]">{t.name}</div>
               <div className="text-sm text-[#5F5F5F]">
                 {t.role}
                 {t.company ? ` · ${t.company}` : ""} · {t.location}
@@ -90,7 +90,7 @@ export default function TestimonialSlider({ items }: { items: Testimonial[] }) {
                 type="button"
                 onClick={onClick}
                 aria-label={label}
-                className="grid h-11 w-11 place-items-center rounded-full border border-[#EEE8DC] text-[#1C1C1C] transition duration-300 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_12px_22px_-12px_rgba(251,170,0,0.9)]"
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#EEE8DC] text-[#374151] transition duration-300 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_12px_22px_-12px_rgba(251,170,0,0.9)]"
               >
                 <Icon className="h-3 w-3" />
               </button>

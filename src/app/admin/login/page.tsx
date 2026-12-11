@@ -189,7 +189,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-5 bg-cream-50">
       {/* Visual side */}
-      <div className="hidden lg:flex lg:col-span-2 relative bg-[#F5F5F5] text-[#222222] overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-2 relative bg-[#F5F5F5] text-[#374151] overflow-hidden">
         <div className="absolute inset-0 bg-weave-dark opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-br from-white via-[#F5F5F5] to-white" />
         <div className="relative flex flex-col justify-between p-12 w-full">

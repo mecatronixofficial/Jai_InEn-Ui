@@ -86,7 +86,7 @@ export default function OpeningSpecialCard() {
               <div className="text-[11px] uppercase tracking-widest-x text-gold-dark font-semibold">
                 {card.title}
               </div>
-              <h2 className="display mt-3 text-[24px] font-semibold leading-tight text-gray-900 md:text-[28px] lg:text-[32px]">
+              <h2 className="display mt-3 text-[24px] font-semibold leading-tight text-[#374151] md:text-[28px] lg:text-[32px]">
                 {card.subtitle}
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-ink-soft md:text-[15px] lg:text-[16px]">

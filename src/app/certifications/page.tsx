@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  FaArrowRight,
-  FaCertificate,
-  FaCheck,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { FaCertificate } from "react-icons/fa";
 
 import PremiumPageBanner from "@/components/PremiumPageBanner";
 import SectionTitle from "@/components/SectionTitle";
@@ -41,18 +35,9 @@ const qualityChecks = [
   },
 ];
 
-const documentList = [
-  "GST registration proof",
-  "GST-compliant commercial invoice",
-  "Product composition and specifications",
-  "Batch or order-level quality details",
-  "Packing and dispatch documentation",
-  "Additional buyer forms, where applicable",
-];
-
 const trustStats = [
-  ["2017", "GST registered since"],
-  ["04", "Quality checkpoints"],
+  [siteConfig.established, "Established since"],
+  ["Multi-stage", "Quality checkpoints"],
   ["100%", "Batches inspected"],
 ];
 
@@ -89,7 +74,7 @@ export default function CertificationsPage() {
                 <div className="grid h-full w-full place-items-center rounded-full border-2 border-dashed border-[#FBAA00] bg-white transition duration-700 [.lux-panel:hover_&]:rotate-[30deg]">
                   <div className="transition duration-700 [.lux-panel:hover_&]:-rotate-[30deg]">
                     <FaCertificate aria-hidden className="mx-auto h-8 w-8 text-[#FBAA00]" />
-                    <div className="mt-2 font-[family-name:var(--lux-heading)] text-xl font-semibold text-[#1C1C1C]">Verified</div>
+                    <div className="mt-2 font-[family-name:var(--lux-heading)] text-xl font-semibold text-[#374151]">Verified</div>
                     <div className="lux-kicker mt-1 !text-[9px]">Documentation</div>
                   </div>
                 </div>
@@ -106,7 +91,7 @@ export default function CertificationsPage() {
           <SectionTitle
             eyebrow="Certificates"
             title={<>Our certifications &amp; <span>registrations</span></>}
-            description="View the current documents published by our team. Select any certificate to open the full-size copy."
+            description="View the current documents published by our team."
             align="center"
             ornament
           />
@@ -138,43 +123,6 @@ export default function CertificationsPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="lux-section">
-        <div className="lux-container">
-          <div className="lux-panel grid gap-4 md:gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-6">
-              <p className="lux-eyebrow">Buyer documentation</p>
-              <h2 className="lux-title">Need documents for <span>vendor approval?</span></h2>
-              <p className="lux-lead max-w-xl">
-                Tell us what your procurement team needs. We will confirm what is available, share current copies privately and help complete applicable buyer forms.
-              </p>
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Link href="/contact" className="lux-btn">Request documents <FaArrowRight aria-hidden /></Link>
-                <a href={siteConfig.socials.whatsapp} target="_blank" rel="noreferrer" className="lux-btn lux-btn--ghost"><FaWhatsapp aria-hidden /> WhatsApp us</a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-[4px] border border-[#EEE8DC] bg-white p-4 md:p-5">
-                <div className="flex items-center gap-3 border-b border-[#EEE8DC] pb-4">
-                  <span className="lux-icon lux-icon--sm"><FaCertificate /></span>
-                  <h3 className={`${styles.subheading} text-xl`}>Commonly requested</h3>
-                </div>
-                <ul className="mt-2 grid sm:grid-cols-2">
-                  {documentList.map((document) => (
-                    <li key={document} className="lux-row group flex items-start gap-3 px-3 py-3.5 text-sm text-[#1C1C1C]">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#FFF4D9] text-[#B57A00] transition group-hover:bg-[#FBAA00] group-hover:text-[#1C1C1C]">
-                        <FaCheck aria-hidden className="h-2.5 w-2.5" />
-                      </span>
-                      {document}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </div>

@@ -23,16 +23,16 @@ export const siteConfig = {
     pincode: "639003",
   },
   locationlink: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d31344.324759596137!2d78.007774!3d10.884517!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa2767bf887187%3A0x356467cc91137d85!2sJai%20Export%20Enterprises!5e0!3m2!1sen!2sin!4v1780039449875!5m2!1sen!2sin",
-  phone: "9047027507",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919843073507",
-  whatsappDisplay: "9843073507",
+  phone: "+91 98430 56507",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919843056507",
+  whatsappDisplay: "+91 98430 56507",
   email: "info@jai-india.com",
   workingHours: "Mon – Sat: 9.30 AM – 6.00 PM",
   socials: {
     facebook: "https://facebook.com",
     instagram: "https://instagram.com",
     youtube: "https://youtube.com",
-    whatsapp: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919843073507"}`,
+    whatsapp: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919843056507"}`,
   },
 };
 

@@ -53,11 +53,11 @@ export default async function BlogDetail({
         <div className="lux-narrow">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-[#EEE8DC] pb-7">
             <div className="flex items-center gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-[#FBAA00] font-[family-name:var(--lux-heading)] text-base font-semibold text-[#1C1C1C] shadow-[0_0_0_4px_#fff,0_0_0_5px_#FBAA00]">
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-[#FBAA00] font-[family-name:var(--lux-heading)] text-base font-semibold text-[#374151] shadow-[0_0_0_4px_#fff,0_0_0_5px_#FBAA00]">
                 {post.author.charAt(0)}
               </div>
               <div>
-                <div className="font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#1C1C1C]">{post.author}</div>
+                <div className="font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#374151]">{post.author}</div>
                 <div className="lux-kicker !text-[10px]">{moment(post.publishedAt).format("MMM D, YYYY")}</div>
               </div>
             </div>
@@ -70,7 +70,7 @@ export default async function BlogDetail({
               <p
                 key={i}
                 className={i === 0
-                  ? "mb-6 text-[17px] leading-[1.9] text-[#1C1C1C] first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--lux-heading)] first-letter:text-[64px] first-letter:font-bold first-letter:leading-[0.85] first-letter:text-[#FBAA00]"
+                  ? "mb-6 text-[17px] leading-[1.9] text-[#374151] first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--lux-heading)] first-letter:text-[64px] first-letter:font-bold first-letter:leading-[0.85] first-letter:text-[#FBAA00]"
                   : "mb-6 text-[16px] leading-[1.9]"}
               >
                 {para}
@@ -98,7 +98,7 @@ export default async function BlogDetail({
                   key={label}
                   type="button"
                   aria-label={`Share on ${label}`}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#EEE8DC] text-[#1C1C1C] transition duration-300 hover:-translate-y-1 hover:border-[#FBAA00] hover:bg-[#FBAA00]"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#EEE8DC] text-[#374151] transition duration-300 hover:-translate-y-1 hover:border-[#FBAA00] hover:bg-[#FBAA00]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                 </button>

@@ -51,7 +51,7 @@ export default function ContactPage() {
                   <p className="lux-kicker mt-8">{label}</p>
                   <div className="mt-3 grid gap-1">
                     {lines.map((line, index) => (
-                      <p key={line} className={index === 0 ? "break-words font-[family-name:var(--lux-heading)] text-[16px] font-semibold !leading-snug text-[#1C1C1C]" : "text-sm !leading-6"}>{line}</p>
+                      <p key={line} className={index === 0 ? "break-words font-[family-name:var(--lux-heading)] text-[16px] font-semibold !leading-snug text-[#374151]" : "text-sm !leading-6"}>{line}</p>
                     ))}
                   </div>
                 </>
@@ -87,7 +87,7 @@ export default function ContactPage() {
               <p className="lux-kicker">Follow our work</p>
               <div className="mt-5 flex gap-3">
                 {socials.map(({ href, Icon, label }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-12 w-12 place-items-center rounded-full border border-[#EEE8DC] text-[#1C1C1C] transition duration-300 hover:-translate-y-1 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_14px_24px_-14px_rgba(251,170,0,0.9)]">
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-12 w-12 place-items-center rounded-full border border-[#EEE8DC] text-[#374151] transition duration-300 hover:-translate-y-1 hover:border-[#FBAA00] hover:bg-[#FBAA00] hover:shadow-[0_14px_24px_-14px_rgba(251,170,0,0.9)]">
                     <Icon className="h-4 w-4" />
                   </a>
                 ))}
@@ -121,7 +121,7 @@ function ContactLink({ href, Icon, label, value, external = false }: { href: str
       <span className="lux-icon lux-icon--sm"><Icon /></span>
       <span className="min-w-0 flex-1">
         <span className="lux-kicker block !text-[10px]">{label}</span>
-        <span className="block truncate font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#1C1C1C]">{value}</span>
+        <span className="block truncate font-[family-name:var(--lux-heading)] text-[15px] font-semibold text-[#374151]">{value}</span>
       </span>
       <FaArrowRight aria-hidden className="h-3 w-3 text-[#FBAA00] transition-transform duration-300 group-hover:translate-x-1" />
     </a>

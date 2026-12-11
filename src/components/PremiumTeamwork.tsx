@@ -30,8 +30,8 @@ export default function PremiumTeamwork() {
               </div>
               <p className="lux-kicker mt-5">{role}</p>
               <h3 className="mt-2 text-lg md:text-xl">{title}</h3>
-              <p className="mt-3 border-l-2 border-[#FBAA00] pl-3 text-sm !leading-relaxed"><strong className="font-semibold text-[#1C1C1C]">The focus:</strong> {focus}.</p>
-              <p className="mt-3 text-sm !leading-relaxed"><strong className="font-semibold text-[#1C1C1C]">The action:</strong> {description}</p>
+              <p className="mt-3 border-l-2 border-[#FBAA00] pl-3 text-sm !leading-relaxed"><strong className="font-semibold text-[#374151]">The focus:</strong> {focus}.</p>
+              <p className="mt-3 text-sm !leading-relaxed"><strong className="font-semibold text-[#374151]">The action:</strong> {description}</p>
             </article>
           ))}
         </div>
