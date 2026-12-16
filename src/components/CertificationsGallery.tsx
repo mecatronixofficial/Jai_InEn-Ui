@@ -33,8 +33,8 @@ export default function CertificationsGallery() {
 
   if (loading) {
     return (
-      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
+        {Array.from({ length: 5 }).map((_, index) => (
           <div key={index} className="aspect-[3/4] rounded-[4px] shimmer" />
         ))}
       </div>
@@ -53,7 +53,7 @@ export default function CertificationsGallery() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+    <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
       {certificates.map((certificate) => (
         <CertificateFlipCard key={certificate.id} certificate={certificate} />
       ))}
@@ -82,25 +82,25 @@ function CertificateFlipCard({ certificate }: { certificate: CertificateApi }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={certificate.image} alt={certificate.title} className={styles.frontImage} loading="lazy" />
           <div className={styles.frontLabel}>
-            <h3 className="truncate !text-sm font-semibold md:!text-base">{certificate.title}</h3>
-            <FaSyncAlt aria-hidden className="h-3.5 w-3.5 shrink-0 text-[#B57A00]" />
+            <h3 className="truncate !text-xs font-semibold md:!text-[13px]">{certificate.title}</h3>
+            <FaSyncAlt aria-hidden className="h-3 w-3 shrink-0 text-[#B57A00]" />
           </div>
         </div>
 
         <div className={`${styles.face} ${styles.back}`}>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#FBAA00]/50 text-[#FBAA00]">
-            <FaCertificate aria-hidden className="h-4 w-4" />
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#FBAA00]/50 text-[#FBAA00]">
+            <FaCertificate aria-hidden className="h-3.5 w-3.5" />
           </span>
           <div className={styles.backBody}>
             {(year || certificate.issuer) && (
-              <p className="font-[family-name:var(--lux-heading)] text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FFC533]">
+              <p className="font-[family-name:var(--lux-heading)] text-[9px] font-semibold uppercase tracking-[0.16em] text-[#FFC533]">
                 {[certificate.issuer, year && `Issued ${year}`].filter(Boolean).join(" · ")}
               </p>
             )}
-            <h3 className="mt-2 !text-base font-semibold !text-white md:!text-lg">{certificate.title}</h3>
-            <span className="mt-3 block h-px w-10 bg-[#FBAA00]" />
+            <h3 className="mt-1.5 !text-sm font-semibold !leading-snug !text-white md:!text-[15px]">{certificate.title}</h3>
+            <span className="mt-2 block h-px w-8 bg-[#FBAA00]" />
             {certificate.description && (
-              <p className="mt-3 !text-sm !leading-relaxed !text-white/75">{certificate.description}</p>
+              <p className="mt-2 !text-xs !leading-relaxed !text-white/75">{certificate.description}</p>
             )}
           </div>
           <a
@@ -111,7 +111,7 @@ function CertificateFlipCard({ certificate }: { certificate: CertificateApi }) {
             className={styles.backLink}
             aria-label={`View ${certificate.title} full size (opens in a new tab)`}
           >
-            View full size <FaExpand aria-hidden className="h-3 w-3" />
+            View full size <FaExpand aria-hidden className="h-2.5 w-2.5" />
           </a>
         </div>
       </div>

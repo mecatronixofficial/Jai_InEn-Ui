@@ -176,7 +176,7 @@ export default async function HomePage() {
             <ManagedSectionImage
               pageKey="about"
               slotKey="story-primary"
-              fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/v1787643040/About_img_1_vwqrzs.png"
+              fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/e_upscale/c_limit,w_2400/q_auto:best/f_webp/v1787643040/About_img_1_vwqrzs.png"
               alt="Textile production at the Jai Export Enterprises facility"
               className={styles.photo}
               loading="lazy"

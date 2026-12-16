@@ -22,6 +22,11 @@ const nextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      // Cloudflare R2 public bucket (new admin uploads).
+      {
+        protocol: "https",
+        hostname: "pub-8f6b3e89d44e4c9fb68762bf64a93084.r2.dev",
+      },
     ],
   },
 

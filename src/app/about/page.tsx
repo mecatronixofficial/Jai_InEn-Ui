@@ -117,11 +117,11 @@ export default function AboutPage() {
           <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5">
             <div className="lux-frame mr-6 sm:mr-10">
               <div className="lux-media aspect-square">
-                <ManagedSectionImage pageKey="about" slotKey="story-primary" fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/v1787643040/About_img_1_vwqrzs.png" alt="Handloom weaving" className="absolute inset-0" />
+                <ManagedSectionImage pageKey="about" slotKey="story-primary" fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/e_upscale/c_limit,w_2400/q_auto:best/f_webp/v1787643040/About_img_1_vwqrzs.png" alt="Handloom weaving" className="absolute inset-0" />
               </div>
             </div>
             <div className="lux-media absolute -bottom-5 right-0 aspect-[4/3] w-[43%] border-4 border-white shadow-[0_18px_34px_-26px_rgba(28,28,28,0.45)]">
-              <ManagedSectionImage pageKey="about" slotKey="story-secondary" fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/v1787643046/Screenshot_2026-08-25_124048_bgxa68.png" alt="Finished cotton home textiles" className="absolute inset-0" />
+              <ManagedSectionImage pageKey="about" slotKey="story-secondary" fallbackImage="https://res.cloudinary.com/ddpfxvydm/image/upload/e_upscale/c_limit,w_2400/q_auto:best/f_webp/v1787643046/Screenshot_2026-08-25_124048_bgxa68.png" alt="Finished cotton home textiles" className="absolute inset-0" />
             </div>
             <div className="absolute -left-2 top-6 rounded-[2px] bg-[#FBAA00] px-4 py-3 transition duration-500 hover:-translate-y-1">
               <div className="font-[family-name:var(--lux-heading)] text-2xl font-bold text-[#374151]">{siteConfig.established}</div>

@@ -289,7 +289,8 @@ export function ToastHost() {
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const RESIZE_THRESHOLD_BYTES = 1024 * 1024;
-const MAX_IMAGE_EDGE = 2000;
+// Keep enough pixels for sharp full-width banners on large and high-density screens.
+const MAX_IMAGE_EDGE = 3200;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 async function prepareImageForUpload(file: File): Promise<File> {
@@ -317,7 +318,7 @@ async function prepareImageForUpload(file: File): Promise<File> {
   bitmap.close();
 
   const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/webp", 0.85),
+    canvas.toBlob(resolve, "image/webp", 0.92),
   );
   if (!blob || blob.size >= file.size) return file;
   const name = file.name.replace(/\.[^.]+$/, "") + ".webp";
