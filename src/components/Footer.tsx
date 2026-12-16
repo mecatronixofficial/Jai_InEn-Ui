@@ -18,6 +18,7 @@ import {
 import { siteConfig } from "@/data/site";
 import { api, type CategoryApi } from "@/lib/api";
 import CompanyLogo from "@/components/CompanyLogo";
+import BrandWordmark from "@/components/BrandWordmark";
 
 const companyLinks = [
   ["About", "/about"],
@@ -29,6 +30,9 @@ const companyLinks = [
   ["FAQ", "/faq"],
   ["Contact", "/contact"],
 ];
+
+// Categories hidden from the footer's Collections column (matched by name, case-insensitive).
+const hiddenFooterCategories = new Set(["window treatments"]);
 
 const socials = [
   { href: siteConfig.socials.facebook, Icon: FaFacebookF, label: "Facebook" },
@@ -45,7 +49,10 @@ export default function Footer() {
   useEffect(() => {
     let active = true;
     api.publicCategories()
-      .then((items) => active && setShopCategories(items))
+      .then((items) =>
+        active &&
+        setShopCategories(items.filter((c) => !hiddenFooterCategories.has(c.name.trim().toLowerCase()))),
+      )
       .catch(() => active && setShopCategories([]));
     return () => {
       active = false;
@@ -88,7 +95,7 @@ export default function Footer() {
               )}
             </span>
             <span>
-              <strong>{siteConfig.name}</strong>
+              <BrandWordmark />
               <small>Karur · Tamil Nadu · Since {siteConfig.established}</small>
             </span>
           </Link>
@@ -141,7 +148,11 @@ export default function Footer() {
             <span>Designed by</span>
             <a href="https://www.mecatronix.one" target="_blank" rel="noopener noreferrer" aria-label="Mecatronix Software Development">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/brands/mecatronix-logo.png" alt="Mecatronix" />
+              <img src="/images/brands/mecatronix-icon.png" alt="" />
+              <span className="footer-made-name">
+                <strong>Mecatronix</strong>
+                <small>Software Development</small>
+              </span>
             </a>
           </span>
         </div>

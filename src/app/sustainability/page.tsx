@@ -42,7 +42,7 @@ const pillars = [
     number: "01",
     title: "Solar energy",
     slotKey: "solar-energy",
-    image: "/images/sustainability/solar.jpeg",
+    image: "/images/sustainability/pillar-solar-rooftop.jpg",
     summary: "Rooftop solar generation helps reduce dependence on conventional grid electricity across our operations.",
     points: ["50% renewable electricity", "On-site rooftop generation", "Lower operational emissions"],
   },
@@ -51,7 +51,7 @@ const pillars = [
     number: "02",
     title: "Water management",
     slotKey: "water-management",
-    image: "/images/sustainability/water.jpeg",
+    image: "/images/sustainability/pillar-water-treatment.jpg",
     summary: "Engineering-led process controls minimise freshwater withdrawal and maximise recovery for reuse.",
     points: ["Low-liquor ratio dyeing & printing", "90% process-water recycling", "Reverse-osmosis recovery"],
   },
@@ -60,7 +60,7 @@ const pillars = [
     number: "03",
     title: "Waste & recycling",
     slotKey: "waste-recycling",
-    image: "/images/sustainability/recycling.jpeg",
+    image: "/images/sustainability/pillar-fabric-recycling.jpg",
     summary: "Production by-products are separated at source and redirected towards useful second-life applications.",
     points: ["100% source segregation", "Fabric-scrap upcycling", "Zero waste to landfill goal"],
   },
@@ -69,7 +69,7 @@ const pillars = [
     number: "04",
     title: "Eco-conscious packaging",
     slotKey: "eco-packaging",
-    image: "/images/sustainability/packaging.jpeg",
+    image: "/images/sustainability/pillar-kraft-packaging.jpg",
     summary: "Packaging is designed to reduce single-use plastic and material waste while protecting every shipment.",
     points: ["FSC-certified cartons", "Sustainable poly bags", "Freight optimisation"],
   },
@@ -78,7 +78,7 @@ const pillars = [
     number: "05",
     title: "Ethical manufacturing",
     slotKey: "ethical-manufacturing",
-    image: "/images/sustainability/ethical-manufacturing-in-sportswear-what-to-check-7805689.avif",
+    image: "/images/sustainability/pillar-ethical-manufacturing.jpg",
     summary: "Responsible workplace practices support the people behind every product and strengthen accountability across our operation.",
     points: ["Audited facilities", "Fair workplace practices", "Responsible sourcing"],
   },
@@ -134,7 +134,7 @@ export default function SustainabilityPage() {
         <div className="lux-container grid items-center gap-4 md:gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lux-frame lg:col-span-6">
             <div className="lux-media aspect-[4/3.2]">
-              <ManagedSectionImage pageKey="sustainability" slotKey="overview" fallbackImage="/images/sustainability/recycling.jpeg" alt="Colourful textiles arranged around a recycling symbol" className="absolute inset-0" />
+              <ManagedSectionImage pageKey="sustainability" slotKey="overview" fallbackImage="/images/sustainability/overview-upcycled-yarn.jpg" alt="Rolls of upcycled fabric yarn in a woven basket" className="absolute inset-0" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#100D08]/80 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
                 <p className="lux-kicker !text-[#FFC533]">Reduce · Reuse · Recycle</p>
@@ -188,8 +188,9 @@ export default function SustainabilityPage() {
           <div className="grid gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {pillars.map(({ Icon, number, title, slotKey, image, summary, points }, index) => (
               <article key={title} className={`lux-card lux-hover flex flex-col !p-0 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
-                <div className="lux-media h-40 !rounded-b-none md:h-44">
-                  <ManagedSectionImage pageKey="sustainability" slotKey={slotKey} fallbackImage={image} alt="" ariaHidden className="absolute inset-0" />
+                <div className="lux-media h-48 !rounded-b-none md:h-52">
+                  <ManagedSectionImage pageKey="sustainability" slotKey={slotKey} fallbackImage={image} alt="" ariaHidden className="absolute inset-0" loading="lazy" />
+                  <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#100D08]/25 via-transparent to-[#100D08]/35" />
                   <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 font-[family-name:var(--lux-heading)] text-[11px] font-semibold tracking-[0.14em] text-[#374151]">Pillar {number}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-4 md:p-5">

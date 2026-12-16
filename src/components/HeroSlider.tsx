@@ -8,7 +8,7 @@ import { api, type BannerApi } from "@/lib/api";
 import styles from "@/app/home.module.css";
 
 const companyImage =
-  "https://res.cloudinary.com/ddpfxvydm/image/upload/v1787643040/About_img_1_vwqrzs.png";
+  "https://res.cloudinary.com/ddpfxvydm/image/upload/e_upscale/c_limit,w_2400/q_auto:best/f_webp/v1787643040/About_img_1_vwqrzs.png";
 
 const fallback = {
   id: "default",

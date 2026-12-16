@@ -20,6 +20,7 @@ import {
 import { AdminAuthProvider, useAdminAuth } from "@/context/AdminAuthContext";
 import { ToastHost } from "@/components/admin/AdminUI";
 import { cn } from "@/utils";
+import { siteConfig } from "@/data/site";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", Icon: FaTachometerAlt, exact: true },
@@ -65,11 +66,11 @@ function Shell({ children }: { children: React.ReactNode }) {
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#ECECEC] bg-white text-[#374151] lg:flex">
         <div className="border-b border-[#ECECEC] px-6 py-6">
           <Link href="/admin" className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-gold text-gray-950 font-display text-xl">
-              T
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-gray-950 font-display text-xl">
+              {siteConfig.name.charAt(0)}
             </div>
-            <div className="leading-tight">
-              <div className="display text-lg font-semibold">Thangavel</div>
+            <div className="min-w-0 leading-tight">
+              <div className="display text-base font-semibold">{siteConfig.name}</div>
               <div className="text-[9px] uppercase tracking-widest-x text-gold-light font-semibold">
                 Admin Panel
               </div>

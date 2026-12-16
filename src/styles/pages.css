@@ -492,13 +492,16 @@
 .footer-contact li:hover .footer-contact-icon { background: var(--lux-gold); color: var(--lux-ink); transform: rotate(-8deg); }
 
 .footer-bottom { border-top: 1px solid var(--lux-line); }
-.footer-bottom .footer-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 22px; padding-block: 11px; font-size: 11px; line-height: 1.4; }
+.footer-bottom .footer-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; padding-block: 11px; font-size: 11px; line-height: 1.4; text-align: center; }
 .footer-bottom b { color: var(--lux-gold-deep); font-weight: 600; }
 .footer-made { display: inline-flex; align-items: center; gap: 7px; }
 .footer-made > span { color: var(--lux-body); font-size: 10px; letter-spacing: 0.04em; }
-.footer-made a { display: inline-flex; align-items: center; border-radius: 4px; transition: transform 0.3s var(--lux-ease), opacity 0.3s var(--lux-ease); }
+.footer-made a { display: inline-flex; align-items: center; gap: 7px; border-radius: 4px; text-align: left; transition: transform 0.3s var(--lux-ease), opacity 0.3s var(--lux-ease); }
 .footer-made a:hover { transform: translateY(-2px); opacity: 0.82; }
-.footer-made img { display: block; width: 104px; height: 29px; object-fit: contain; }
+.footer-made img { display: block; width: auto; height: 30px; object-fit: contain; }
+.footer-made-name { display: flex; flex-direction: column; line-height: 1.1; }
+.footer-made-name strong { color: #d7191c; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.footer-made-name small { margin-top: 2px; color: var(--lux-body); font-size: 8px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .footer-top-link { display: inline-flex; align-items: center; gap: 10px; color: var(--lux-ink); font-family: var(--lux-heading); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: color 0.3s var(--lux-ease); }
 .footer-top-link svg { width: 26px; height: 26px; padding: 7px; border: 1px solid var(--lux-gold); border-radius: 50%; color: var(--lux-gold-deep); transition: background 0.35s var(--lux-ease), transform 0.35s var(--lux-ease), color 0.35s var(--lux-ease); }
 .footer-top-link:hover { color: var(--lux-gold-deep); }

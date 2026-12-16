@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, use } from "react";
+import { siteConfig } from "@/data/site";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import moment from "moment";
@@ -101,7 +102,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
   }
 
   const whatsappReply = `https://wa.me/${order.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-    `Hello ${order.customerName}, thank you for your enquiry with Thangavel Textile.`,
+    `Hello ${order.customerName}, thank you for your enquiry with ${siteConfig.name}.`,
   )}`;
 
   return (
